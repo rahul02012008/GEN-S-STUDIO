@@ -289,7 +289,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: 'How does ordering a custom PC from Gen S Studio work?',
     answer:
-      'There is no automated checkout cart. Pick a starting build, hardware parts list, or custom workload brief, then send it via Gmail or Messages (+91 98201 44820). A build engineer replies within 4 hours with a line-item INR quotation, GST breakdown, and NEFT/UPI/RTGS invoice options.',
+      'There is no automated checkout cart. Pick a starting build, hardware parts list, or custom workload brief, then send it via Gmail or Messages (+91 7045360553). A build engineer replies within 4 hours with a line-item INR quotation, GST breakdown, and NEFT/UPI/RTGS invoice options.',
   },
   {
     question: 'Are all custom PC prices listed in Indian Rupees with GST?',

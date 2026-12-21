@@ -102,9 +102,9 @@ export const PART_CATEGORIES: PartCategory[] = [
 
 export const STUDIO_CONTACT = {
   brand: 'Gen S Studio',
-  email: 'quotes@genscomputers.com',
-  phoneRaw: '+919820144820',
-  phoneDisplay: '+91 98201 44820',
+  email: 'asphaltperspectives@gmail.com',
+  phoneRaw: '+917045360553',
+  phoneDisplay: '+91 7045360553',
   responseWindow: '4 hours',
   city: 'Pan-India Dispatch',
 };
