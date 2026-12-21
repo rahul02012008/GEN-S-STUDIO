@@ -1,5 +1,14 @@
 import React, { useMemo, useState } from 'react';
-import { Check, Copy, Search, X } from 'lucide-react';
+import {
+  AlertCircle,
+  Check,
+  CheckCircle2,
+  Copy,
+  Loader2,
+  Search,
+  Send,
+  X,
+} from 'lucide-react';
 import {
   BUILD_CATEGORIES,
   BuildCategory,
@@ -13,6 +22,7 @@ import {
   PcBuild,
 } from '../data/studioData';
 import { CATALOGUE_FAQS } from '../seo/seoConfig';
+import { submitToFormspree } from '../utils/formspree';
 import { StudioImage } from './StudioImage';
 import { Breadcrumbs } from './Breadcrumbs';
 import { FaqSection } from './FaqSection';
@@ -54,6 +64,16 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
   const [partFilter, setPartFilter] = useState<'All' | PartCategory>('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortMode, setSortMode] = useState<SortMode>('featured');
+
+  const [showPartsForm, setShowPartsForm] = useState(false);
+  const [partsName, setPartsName] = useState('');
+  const [partsEmail, setPartsEmail] = useState('');
+  const [partsPhone, setPartsPhone] = useState('');
+  const [partsHoneypot, setPartsHoneypot] = useState('');
+  const [partsSubmitState, setPartsSubmitState] = useState<
+    'idle' | 'submitting' | 'success' | 'error'
+  >('idle');
+  const [partsSubmitError, setPartsSubmitError] = useState<string | null>(null);
 
   const query = searchQuery.trim().toLowerCase();
 
@@ -473,48 +493,173 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
           aria-labelledby="tab-parts"
           className="flex flex-col gap-6"
         >
-          <div className="bg-ink text-white rounded-3xl p-6 border-2 border-ink flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div>
-              <h2 className="text-xs font-bold text-volt tracking-wide">MULTI-ITEM INR QUOTE</h2>
-              <div className="font-display text-2xl font-bold tabular-nums mt-0.5">
-                {selectedParts.length}{' '}
-                {selectedParts.length === 1 ? 'part selected' : 'parts selected'} —{' '}
-                {formatINR(selectedTotal)}
+          <div className="bg-ink text-white rounded-3xl p-6 border-2 border-ink flex flex-col gap-5">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <h2 className="text-xs font-bold text-volt tracking-wide">MULTI-ITEM INR QUOTE</h2>
+                <div className="font-display text-2xl font-bold tabular-nums mt-0.5">
+                  {selectedParts.length}{' '}
+                  {selectedParts.length === 1 ? 'part selected' : 'parts selected'} —{' '}
+                  {formatINR(selectedTotal)}
+                </div>
               </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={partsGmailUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-full bg-coral text-white text-sm font-bold hover:opacity-90 transition-opacity whitespace-nowrap"
-              >
-                Send Selected to Gmail
-              </a>
-              <a
-                href={partsSmsUrl}
-                className="px-5 py-2.5 rounded-full bg-volt text-ink text-sm font-bold hover:bg-signal transition-colors whitespace-nowrap"
-              >
-                Message (+91)
-              </a>
-              <button
-                type="button"
-                onClick={() => onCopyText(partsMessage, 'Parts quote brief copied')}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-cream/10 text-white border border-white/30 text-xs font-bold hover:bg-cream/20 transition-colors cursor-pointer whitespace-nowrap"
-              >
-                <Copy className="w-4 h-4" aria-hidden="true" />
-                <span>Copy List</span>
-              </button>
-              {selectedParts.length > 0 && (
+              <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={onClearParts}
-                  className="px-3 py-2 text-xs font-semibold text-white/75 hover:text-white underline underline-offset-2 cursor-pointer whitespace-nowrap"
+                  onClick={() => {
+                    setPartsSubmitState('idle');
+                    setPartsSubmitError(null);
+                    setShowPartsForm((prev) => !prev);
+                  }}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-plum text-white border border-volt text-sm font-bold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
                 >
-                  Clear ({selectedParts.length})
+                  <Send className="w-4 h-4" aria-hidden="true" />
+                  <span>{showPartsForm ? 'Hide Form' : 'Submit Quote Form'}</span>
                 </button>
-              )}
+                <a
+                  href={partsGmailUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-2.5 rounded-full bg-coral text-white text-sm font-bold hover:opacity-90 transition-opacity whitespace-nowrap"
+                >
+                  Send Selected to Gmail
+                </a>
+                <a
+                  href={partsSmsUrl}
+                  className="px-5 py-2.5 rounded-full bg-volt text-ink text-sm font-bold hover:bg-signal transition-colors whitespace-nowrap"
+                >
+                  Message (+91)
+                </a>
+                <button
+                  type="button"
+                  onClick={() => onCopyText(partsMessage, 'Parts quote brief copied')}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-cream/10 text-white border border-white/30 text-xs font-bold hover:bg-cream/20 transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <Copy className="w-4 h-4" aria-hidden="true" />
+                  <span>Copy List</span>
+                </button>
+                {selectedParts.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={onClearParts}
+                    className="px-3 py-2 text-xs font-semibold text-white/75 hover:text-white underline underline-offset-2 cursor-pointer whitespace-nowrap"
+                  >
+                    Clear ({selectedParts.length})
+                  </button>
+                )}
+              </div>
             </div>
+
+            {showPartsForm && (
+              partsSubmitState === 'success' ? (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="bg-volt text-ink rounded-2xl p-4 border border-ink flex items-center gap-3 text-sm font-semibold"
+                >
+                  <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
+                  <span>
+                    Parts quote sent! We’ll email your itemized INR quotation to{' '}
+                    <strong>{partsEmail.trim()}</strong> within 4 hours.
+                  </span>
+                </div>
+              ) : (
+                <form
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    if (partsHoneypot) return;
+                    if (!partsName.trim() || !partsEmail.trim()) {
+                      setPartsSubmitState('error');
+                      setPartsSubmitError('Please enter your name and email address.');
+                      return;
+                    }
+                    setPartsSubmitState('submitting');
+                    setPartsSubmitError(null);
+                    const res = await submitToFormspree({
+                      subject: `Parts Quote (${selectedParts.length} items — ${formatINR(selectedTotal)})`,
+                      source: 'Catalogue Parts Selector',
+                      name: partsName.trim(),
+                      email: partsEmail.trim(),
+                      phone: partsPhone.trim() || undefined,
+                      selected_parts: selectedParts
+                        .map((p) => `${p.shortName} (${formatINR(p.priceInr)})`)
+                        .join(' | '),
+                      estimated_total_inr: formatINR(selectedTotal),
+                    });
+                    if (res.ok) {
+                      setPartsSubmitState('success');
+                    } else {
+                      setPartsSubmitState('error');
+                      setPartsSubmitError(res.error ?? 'Could not submit parts quote.');
+                    }
+                  }}
+                  className="pt-4 border-t border-white/15 grid grid-cols-1 md:grid-cols-4 gap-3 items-end"
+                  noValidate
+                >
+                  <div className="hidden" aria-hidden="true">
+                    <input
+                      name="_gotcha"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={partsHoneypot}
+                      onChange={(e) => setPartsHoneypot(e.target.value)}
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    value={partsName}
+                    onChange={(e) => setPartsName(e.target.value)}
+                    placeholder="Your Name *"
+                    aria-label="Your Name"
+                    className="rounded-xl border border-white/30 bg-cream/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/60 focus:border-volt focus:outline-none"
+                  />
+                  <input
+                    type="email"
+                    required
+                    value={partsEmail}
+                    onChange={(e) => setPartsEmail(e.target.value)}
+                    placeholder="Email Address *"
+                    aria-label="Email Address"
+                    className="rounded-xl border border-white/30 bg-cream/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/60 focus:border-volt focus:outline-none"
+                  />
+                  <input
+                    type="tel"
+                    value={partsPhone}
+                    onChange={(e) => setPartsPhone(e.target.value)}
+                    placeholder="Phone / WhatsApp"
+                    aria-label="Phone or WhatsApp"
+                    className="rounded-xl border border-white/30 bg-cream/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/60 focus:border-volt focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    disabled={partsSubmitState === 'submitting' || selectedParts.length === 0}
+                    className="py-2.5 px-5 rounded-xl bg-volt text-ink text-sm font-bold hover:bg-signal transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                  >
+                    {partsSubmitState === 'submitting' ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                        <span>Sending...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" aria-hidden="true" />
+                        <span>Send Quote</span>
+                      </>
+                    )}
+                  </button>
+                  {partsSubmitState === 'error' && partsSubmitError && (
+                    <div
+                      role="alert"
+                      className="md:col-span-4 text-xs font-semibold text-signal flex items-center gap-2"
+                    >
+                      <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{partsSubmitError}</span>
+                    </div>
+                  )}
+                </form>
+              )
+            )}
           </div>
 
           <div className="bg-cream rounded-3xl border-2 border-ink overflow-x-auto">
