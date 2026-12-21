@@ -21,8 +21,9 @@ import {
   PC_BUILDS,
   PcBuild,
 } from '../data/studioData';
+import { useForm, ValidationError } from '@formspree/react';
 import { CATALOGUE_FAQS } from '../seo/seoConfig';
-import { submitToFormspree } from '../utils/formspree';
+import { FORMSPREE_FORM_ID } from '../utils/formspree';
 import { StudioImage } from './StudioImage';
 import { Breadcrumbs } from './Breadcrumbs';
 import { FaqSection } from './FaqSection';
@@ -69,11 +70,8 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
   const [partsName, setPartsName] = useState('');
   const [partsEmail, setPartsEmail] = useState('');
   const [partsPhone, setPartsPhone] = useState('');
-  const [partsHoneypot, setPartsHoneypot] = useState('');
-  const [partsSubmitState, setPartsSubmitState] = useState<
-    'idle' | 'submitting' | 'success' | 'error'
-  >('idle');
-  const [partsSubmitError, setPartsSubmitError] = useState<string | null>(null);
+  const [partsFormState, handlePartsSubmit, resetPartsForm] = useForm(FORMSPREE_FORM_ID);
+  const partsFormErrors = partsFormState.errors?.getFormErrors() ?? [];
 
   const query = searchQuery.trim().toLowerCase();
 
@@ -507,8 +505,9 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
                 <button
                   type="button"
                   onClick={() => {
-                    setPartsSubmitState('idle');
-                    setPartsSubmitError(null);
+                    if (!showPartsForm && partsFormState.succeeded) {
+                      resetPartsForm();
+                    }
                     setShowPartsForm((prev) => !prev);
                   }}
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-plum text-white border border-volt text-sm font-bold hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap"
@@ -541,7 +540,12 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
                 {selectedParts.length > 0 && (
                   <button
                     type="button"
-                    onClick={onClearParts}
+                    onClick={() => {
+                      if (partsFormState.succeeded) {
+                        resetPartsForm();
+                      }
+                      onClearParts();
+                    }}
                     className="px-3 py-2 text-xs font-semibold text-white/75 hover:text-white underline underline-offset-2 cursor-pointer whitespace-nowrap"
                   >
                     Clear ({selectedParts.length})
@@ -550,93 +554,112 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
               </div>
             </div>
 
-            {showPartsForm && (
-              partsSubmitState === 'success' ? (
+            {showPartsForm &&
+              (partsFormState.succeeded ? (
                 <div
                   role="status"
                   aria-live="polite"
-                  className="bg-volt text-ink rounded-2xl p-4 border border-ink flex items-center gap-3 text-sm font-semibold"
+                  className="bg-volt text-ink rounded-2xl p-4 border border-ink flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm font-semibold"
                 >
-                  <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
-                  <span>
-                    Parts quote sent! We’ll email your itemized INR quotation to{' '}
-                    <strong>{partsEmail.trim()}</strong> within 4 hours.
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="w-5 h-5 shrink-0" aria-hidden="true" />
+                    <span>
+                      Parts quote sent! We’ll email your itemized INR quotation to{' '}
+                      <strong>{partsEmail.trim() || 'your email'}</strong> within 4 hours.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => resetPartsForm()}
+                    className="self-start sm:self-auto text-xs font-bold underline underline-offset-2 cursor-pointer whitespace-nowrap"
+                  >
+                    Send another quote
+                  </button>
                 </div>
               ) : (
                 <form
-                  onSubmit={async (e) => {
-                    e.preventDefault();
-                    if (partsHoneypot) return;
-                    if (!partsName.trim() || !partsEmail.trim()) {
-                      setPartsSubmitState('error');
-                      setPartsSubmitError('Please enter your name and email address.');
-                      return;
-                    }
-                    setPartsSubmitState('submitting');
-                    setPartsSubmitError(null);
-                    const res = await submitToFormspree({
-                      subject: `Parts Quote (${selectedParts.length} items — ${formatINR(selectedTotal)})`,
-                      source: 'Catalogue Parts Selector',
-                      name: partsName.trim(),
-                      email: partsEmail.trim(),
-                      phone: partsPhone.trim() || undefined,
-                      selected_parts: selectedParts
-                        .map((p) => `${p.shortName} (${formatINR(p.priceInr)})`)
-                        .join(' | '),
-                      estimated_total_inr: formatINR(selectedTotal),
-                    });
-                    if (res.ok) {
-                      setPartsSubmitState('success');
-                    } else {
-                      setPartsSubmitState('error');
-                      setPartsSubmitError(res.error ?? 'Could not submit parts quote.');
-                    }
-                  }}
-                  className="pt-4 border-t border-white/15 grid grid-cols-1 md:grid-cols-4 gap-3 items-end"
-                  noValidate
+                  onSubmit={handlePartsSubmit}
+                  className="pt-4 border-t border-white/15 grid grid-cols-1 md:grid-cols-4 gap-3 items-start"
                 >
+                  <input
+                    type="hidden"
+                    name="_subject"
+                    value={`Parts Quote (${selectedParts.length} items — ${formatINR(selectedTotal)})`}
+                  />
+                  <input type="hidden" name="source" value="Catalogue Parts Selector" />
+                  <input
+                    type="hidden"
+                    name="selected_parts"
+                    value={selectedParts
+                      .map((p) => `${p.shortName} (${formatINR(p.priceInr)})`)
+                      .join(' | ')}
+                  />
+                  <input type="hidden" name="estimated_total_inr" value={formatINR(selectedTotal)} />
                   <div className="hidden" aria-hidden="true">
+                    <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
+                  </div>
+                  <div className="flex flex-col gap-1">
                     <input
-                      name="_gotcha"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      value={partsHoneypot}
-                      onChange={(e) => setPartsHoneypot(e.target.value)}
+                      id="parts-quote-name"
+                      type="text"
+                      name="name"
+                      required
+                      value={partsName}
+                      onChange={(e) => setPartsName(e.target.value)}
+                      placeholder="Your Name *"
+                      aria-label="Your Name"
+                      className="rounded-xl border border-white/30 bg-cream/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/60 focus:border-volt focus:outline-none"
+                    />
+                    <ValidationError
+                      prefix="Name"
+                      field="name"
+                      errors={partsFormState.errors}
+                      className="text-xs font-semibold text-signal"
                     />
                   </div>
-                  <input
-                    type="text"
-                    required
-                    value={partsName}
-                    onChange={(e) => setPartsName(e.target.value)}
-                    placeholder="Your Name *"
-                    aria-label="Your Name"
-                    className="rounded-xl border border-white/30 bg-cream/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/60 focus:border-volt focus:outline-none"
-                  />
-                  <input
-                    type="email"
-                    required
-                    value={partsEmail}
-                    onChange={(e) => setPartsEmail(e.target.value)}
-                    placeholder="Email Address *"
-                    aria-label="Email Address"
-                    className="rounded-xl border border-white/30 bg-cream/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/60 focus:border-volt focus:outline-none"
-                  />
-                  <input
-                    type="tel"
-                    value={partsPhone}
-                    onChange={(e) => setPartsPhone(e.target.value)}
-                    placeholder="Phone / WhatsApp"
-                    aria-label="Phone or WhatsApp"
-                    className="rounded-xl border border-white/30 bg-cream/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/60 focus:border-volt focus:outline-none"
-                  />
+                  <div className="flex flex-col gap-1">
+                    <input
+                      id="parts-quote-email"
+                      type="email"
+                      name="email"
+                      required
+                      value={partsEmail}
+                      onChange={(e) => setPartsEmail(e.target.value)}
+                      placeholder="Email Address *"
+                      aria-label="Email Address"
+                      className="rounded-xl border border-white/30 bg-cream/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/60 focus:border-volt focus:outline-none"
+                    />
+                    <ValidationError
+                      prefix="Email"
+                      field="email"
+                      errors={partsFormState.errors}
+                      className="text-xs font-semibold text-signal"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <input
+                      id="parts-quote-phone"
+                      type="tel"
+                      name="phone"
+                      value={partsPhone}
+                      onChange={(e) => setPartsPhone(e.target.value)}
+                      placeholder="Phone / WhatsApp"
+                      aria-label="Phone or WhatsApp"
+                      className="rounded-xl border border-white/30 bg-cream/10 px-3.5 py-2.5 text-sm text-white placeholder:text-white/60 focus:border-volt focus:outline-none"
+                    />
+                    <ValidationError
+                      prefix="Phone"
+                      field="phone"
+                      errors={partsFormState.errors}
+                      className="text-xs font-semibold text-signal"
+                    />
+                  </div>
                   <button
                     type="submit"
-                    disabled={partsSubmitState === 'submitting' || selectedParts.length === 0}
+                    disabled={partsFormState.submitting || selectedParts.length === 0}
                     className="py-2.5 px-5 rounded-xl bg-volt text-ink text-sm font-bold hover:bg-signal transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
-                    {partsSubmitState === 'submitting' ? (
+                    {partsFormState.submitting ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                         <span>Sending...</span>
@@ -648,18 +671,17 @@ export const CatalogueView: React.FC<CatalogueViewProps> = ({
                       </>
                     )}
                   </button>
-                  {partsSubmitState === 'error' && partsSubmitError && (
+                  {partsFormErrors.length > 0 && (
                     <div
                       role="alert"
                       className="md:col-span-4 text-xs font-semibold text-signal flex items-center gap-2"
                     >
                       <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span>{partsSubmitError}</span>
+                      <span>{partsFormErrors.map((err) => err.message).join(' ')}</span>
                     </div>
                   )}
                 </form>
-              )
-            )}
+              ))}
           </div>
 
           <div className="bg-cream rounded-3xl border-2 border-ink overflow-x-auto">

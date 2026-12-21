@@ -7,8 +7,9 @@ import {
   PC_BUILDS,
   STUDIO_CONTACT,
 } from '../data/studioData';
+import { useForm, ValidationError } from '@formspree/react';
 import { getBuildFaqs } from '../seo/seoConfig';
-import { submitToFormspree } from '../utils/formspree';
+import { FORMSPREE_FORM_ID } from '../utils/formspree';
 import { StudioImage } from './StudioImage';
 import { Breadcrumbs } from './Breadcrumbs';
 import { FaqSection } from './FaqSection';
@@ -35,17 +36,14 @@ export const BuildDetailView: React.FC<BuildDetailViewProps> = ({
   const [customerName, setCustomerName] = useState('');
   const [customerEmail, setCustomerEmail] = useState('');
   const [customerPhone, setCustomerPhone] = useState('');
-  const [honeypot, setHoneypot] = useState('');
-  const [submitState, setSubmitState] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [formState, handleFormSubmit, resetForm] = useForm(FORMSPREE_FORM_ID);
 
   useEffect(() => {
     setRamIndex(0);
     setSsdIndex(0);
     setQty(build.qtyOptions[0].value);
-    setSubmitState('idle');
-    setSubmitError(null);
-  }, [build]);
+    resetForm();
+  }, [build, resetForm]);
 
   const ramOption = build.memoryOptions[ramIndex] ?? build.memoryOptions[0];
   const ssdOption = build.storageOptions[ssdIndex] ?? build.storageOptions[0];
@@ -61,38 +59,7 @@ export const BuildDetailView: React.FC<BuildDetailViewProps> = ({
   const gmailUrl = buildGmailUrl(`Quote: ${build.shortName} (INR)`, quoteMessage);
   const smsUrl = buildSmsUrl(quoteMessage);
 
-  const handleBuildQuoteSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (honeypot) return;
-    if (!customerName.trim() || !customerEmail.trim()) {
-      setSubmitState('error');
-      setSubmitError('Please enter your name and email address.');
-      return;
-    }
-
-    setSubmitState('submitting');
-    setSubmitError(null);
-
-    const res = await submitToFormspree({
-      subject: `Build Quote: ${build.name} (${formatINR(total)})`,
-      source: 'Build Configurator',
-      name: customerName.trim(),
-      email: customerEmail.trim(),
-      phone: customerPhone.trim() || undefined,
-      build: build.name,
-      memory: ramOption.shortLabel,
-      storage: ssdOption.shortLabel,
-      quantity: qty,
-      estimated_total_inr: formatINR(total),
-    });
-
-    if (res.ok) {
-      setSubmitState('success');
-    } else {
-      setSubmitState('error');
-      setSubmitError(res.error ?? 'Could not submit quote request.');
-    }
-  };
+  const formErrors = formState.errors?.getFormErrors() ?? [];
 
   return (
     <main className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-8 pb-10 pt-2 flex flex-col gap-6">
@@ -286,19 +253,31 @@ export const BuildDetailView: React.FC<BuildDetailViewProps> = ({
           </div>
 
           <div className="flex flex-col gap-3">
-            {submitState === 'success' ? (
+            {formState.succeeded ? (
               <div
                 role="status"
                 aria-live="polite"
                 className="rounded-2xl bg-volt border-2 border-ink p-4 flex items-start gap-2.5 text-xs text-ink"
               >
                 <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                <div>
-                  <div className="font-bold">Quote request sent!</div>
-                  <p className="mt-0.5 leading-relaxed">
-                    We received your {build.name} ({formatINR(total)}) configuration and will reply
-                    to <strong>{customerEmail.trim()}</strong> within 4 hours.
-                  </p>
+                <div className="flex flex-col gap-2">
+                  <div>
+                    <div className="font-bold">Quote request sent!</div>
+                    <p className="mt-0.5 leading-relaxed">
+                      We received your {build.name} ({formatINR(total)}) configuration and will reply
+                      to <strong>{customerEmail.trim() || 'your email'}</strong> within 4 hours.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      resetForm();
+                      setShowForm(false);
+                    }}
+                    className="self-start text-[11px] font-bold underline underline-offset-2 cursor-pointer"
+                  >
+                    Configure another request
+                  </button>
                 </div>
               </div>
             ) : !showForm ? (
@@ -312,18 +291,22 @@ export const BuildDetailView: React.FC<BuildDetailViewProps> = ({
               </button>
             ) : (
               <form
-                onSubmit={handleBuildQuoteSubmit}
+                onSubmit={handleFormSubmit}
                 className="bg-sand rounded-2xl p-4 border-2 border-ink flex flex-col gap-3"
-                noValidate
               >
+                <input
+                  type="hidden"
+                  name="_subject"
+                  value={`Build Quote: ${build.name} (${formatINR(total)})`}
+                />
+                <input type="hidden" name="source" value="Build Configurator" />
+                <input type="hidden" name="build" value={build.name} />
+                <input type="hidden" name="memory" value={ramOption.shortLabel} />
+                <input type="hidden" name="storage" value={ssdOption.shortLabel} />
+                <input type="hidden" name="quantity" value={String(qty)} />
+                <input type="hidden" name="estimated_total_inr" value={formatINR(total)} />
                 <div className="hidden" aria-hidden="true">
-                  <input
-                    name="_gotcha"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={honeypot}
-                    onChange={(e) => setHoneypot(e.target.value)}
-                  />
+                  <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold text-ink">Send directly to our team</span>
@@ -335,47 +318,77 @@ export const BuildDetailView: React.FC<BuildDetailViewProps> = ({
                     Close
                   </button>
                 </div>
-                <input
-                  type="text"
-                  required
-                  value={customerName}
-                  onChange={(e) => setCustomerName(e.target.value)}
-                  placeholder="Your Name *"
-                  aria-label="Your Name"
-                  className="rounded-xl border border-ink bg-cream px-3 py-2 text-xs text-ink focus:border-plum focus:outline-none"
-                />
-                <input
-                  type="email"
-                  required
-                  value={customerEmail}
-                  onChange={(e) => setCustomerEmail(e.target.value)}
-                  placeholder="Email Address *"
-                  aria-label="Email Address"
-                  className="rounded-xl border border-ink bg-cream px-3 py-2 text-xs text-ink focus:border-plum focus:outline-none"
-                />
-                <input
-                  type="tel"
-                  value={customerPhone}
-                  onChange={(e) => setCustomerPhone(e.target.value)}
-                  placeholder="Phone / WhatsApp (Optional)"
-                  aria-label="Phone or WhatsApp"
-                  className="rounded-xl border border-ink bg-cream px-3 py-2 text-xs text-ink focus:border-plum focus:outline-none"
-                />
-                {submitState === 'error' && submitError && (
+                <div className="flex flex-col gap-1">
+                  <input
+                    id="build-quote-name"
+                    type="text"
+                    name="name"
+                    required
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    placeholder="Your Name *"
+                    aria-label="Your Name"
+                    className="rounded-xl border border-ink bg-cream px-3 py-2 text-xs text-ink focus:border-plum focus:outline-none"
+                  />
+                  <ValidationError
+                    prefix="Name"
+                    field="name"
+                    errors={formState.errors}
+                    className="text-[11px] font-semibold text-coral"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <input
+                    id="build-quote-email"
+                    type="email"
+                    name="email"
+                    required
+                    value={customerEmail}
+                    onChange={(e) => setCustomerEmail(e.target.value)}
+                    placeholder="Email Address *"
+                    aria-label="Email Address"
+                    className="rounded-xl border border-ink bg-cream px-3 py-2 text-xs text-ink focus:border-plum focus:outline-none"
+                  />
+                  <ValidationError
+                    prefix="Email"
+                    field="email"
+                    errors={formState.errors}
+                    className="text-[11px] font-semibold text-coral"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <input
+                    id="build-quote-phone"
+                    type="tel"
+                    name="phone"
+                    value={customerPhone}
+                    onChange={(e) => setCustomerPhone(e.target.value)}
+                    placeholder="Phone / WhatsApp (Optional)"
+                    aria-label="Phone or WhatsApp"
+                    className="rounded-xl border border-ink bg-cream px-3 py-2 text-xs text-ink focus:border-plum focus:outline-none"
+                  />
+                  <ValidationError
+                    prefix="Phone"
+                    field="phone"
+                    errors={formState.errors}
+                    className="text-[11px] font-semibold text-coral"
+                  />
+                </div>
+                {formErrors.length > 0 && (
                   <div
                     role="alert"
                     className="text-[11px] font-semibold text-coral flex items-start gap-1.5"
                   >
                     <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
-                    <span>{submitError}</span>
+                    <span>{formErrors.map((err) => err.message).join(' ')}</span>
                   </div>
                 )}
                 <button
                   type="submit"
-                  disabled={submitState === 'submitting'}
+                  disabled={formState.submitting}
                   className="w-full py-2.5 px-4 rounded-full bg-ink text-volt text-xs font-bold hover:bg-plum hover:text-white transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
-                  {submitState === 'submitting' ? (
+                  {formState.submitting ? (
                     <>
                       <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
                       <span>Sending...</span>

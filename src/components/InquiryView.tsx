@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useForm, ValidationError } from '@formspree/react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -16,7 +17,7 @@ import {
   WORKLOAD_OPTIONS,
 } from '../data/studioData';
 import { INQUIRY_FAQS } from '../seo/seoConfig';
-import { isFormspreeConfigured, submitToFormspree } from '../utils/formspree';
+import { FORMSPREE_FORM_ID } from '../utils/formspree';
 import { Breadcrumbs } from './Breadcrumbs';
 import { FaqSection } from './FaqSection';
 
@@ -42,11 +43,7 @@ export const InquiryView: React.FC<InquiryViewProps> = ({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [honeypot, setHoneypot] = useState('');
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  const formspreeReady = isFormspreeConfigured();
+  const [state, handleSubmit, reset] = useForm(FORMSPREE_FORM_ID);
 
   const message = `Hello Gen S Studio,\n\nI'd like a custom PC quotation in INR:\n- Name: ${
     name.trim() || 'Not provided'
@@ -59,40 +56,7 @@ export const InquiryView: React.FC<InquiryViewProps> = ({
   const gmailUrl = buildGmailUrl(`Custom PC Inquiry: ${draft.workload}`, message);
   const smsUrl = buildSmsUrl(message);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (honeypot) return;
-
-    const trimmedName = name.trim();
-    const trimmedEmail = email.trim();
-
-    if (!trimmedName || !trimmedEmail) {
-      setStatus('error');
-      setErrorMessage('Please enter both your name and email address.');
-      return;
-    }
-
-    setStatus('submitting');
-    setErrorMessage(null);
-
-    const result = await submitToFormspree({
-      subject: `Custom PC Inquiry: ${draft.workload} (${draft.budget})`,
-      source: 'Direct Inquiry Hub',
-      name: trimmedName,
-      email: trimmedEmail,
-      phone: phone.trim() || undefined,
-      workload: draft.workload,
-      budget_inr: draft.budget,
-      notes: draft.notes.trim() || 'Please recommend optimal parts.',
-    });
-
-    if (result.ok) {
-      setStatus('success');
-    } else {
-      setStatus('error');
-      setErrorMessage(result.error ?? 'Failed to submit inquiry.');
-    }
-  };
+  const formErrors = state.errors?.getFormErrors() ?? [];
 
   return (
     <main className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-8 pb-10 pt-2 flex flex-col gap-6">
@@ -105,7 +69,7 @@ export const InquiryView: React.FC<InquiryViewProps> = ({
       />
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left 7 Cols: Custom Quote Formspree Form */}
+        {/* Left 7 Cols: Custom Quote @formspree/react Form */}
         <section className="lg:col-span-7 bg-cream rounded-3xl p-6 sm:p-8 border-2 border-ink flex flex-col gap-6">
           <div>
             <span className="inline-block px-3 py-1 rounded-full bg-volt text-ink border border-ink text-[11px] font-bold tracking-wide">
@@ -120,7 +84,7 @@ export const InquiryView: React.FC<InquiryViewProps> = ({
             </p>
           </div>
 
-          {status === 'success' ? (
+          {state.succeeded ? (
             <div
               role="status"
               aria-live="polite"
@@ -133,7 +97,7 @@ export const InquiryView: React.FC<InquiryViewProps> = ({
                     Inquiry sent to Gen S Studio
                   </h2>
                   <p className="text-sm text-ink/90 mt-1 leading-relaxed">
-                    Thank you, {name.trim()}. Our engineers received your{' '}
+                    Thank you{name.trim() ? `, ${name.trim()}` : ''}. Our engineers received your{' '}
                     <strong>{draft.workload}</strong> brief ({draft.budget}) and will reply to{' '}
                     <strong>{email.trim()}</strong> within 4 business hours.
                   </p>
@@ -143,8 +107,7 @@ export const InquiryView: React.FC<InquiryViewProps> = ({
                 <button
                   type="button"
                   onClick={() => {
-                    setStatus('idle');
-                    setErrorMessage(null);
+                    reset();
                     setName('');
                     setEmail('');
                     setPhone('');
@@ -167,7 +130,14 @@ export const InquiryView: React.FC<InquiryViewProps> = ({
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <input
+                type="hidden"
+                name="_subject"
+                value={`Custom PC Inquiry: ${draft.workload} (${draft.budget})`}
+              />
+              <input type="hidden" name="source" value="Direct Inquiry Hub" />
+
               {/* Anti-spam honeypot */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="inq-gotcha">Leave this field empty</label>
@@ -177,8 +147,6 @@ export const InquiryView: React.FC<InquiryViewProps> = ({
                   type="text"
                   tabIndex={-1}
                   autoComplete="off"
-                  value={honeypot}
-                  onChange={(e) => setHoneypot(e.target.value)}
                 />
               </div>
 
@@ -197,6 +165,12 @@ export const InquiryView: React.FC<InquiryViewProps> = ({
                     placeholder="e.g., Arjun Mehta"
                     className="rounded-2xl border-2 border-ink bg-sand px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:border-plum focus:outline-none focus:ring-2 focus:ring-plum/20"
                   />
+                  <ValidationError
+                    prefix="Name"
+                    field="name"
+                    errors={state.errors}
+                    className="text-xs font-semibold text-coral"
+                  />
                 </div>
 
                 <div className="flex flex-col gap-1.5">
@@ -213,6 +187,12 @@ export const InquiryView: React.FC<InquiryViewProps> = ({
                     placeholder="you@studio.com"
                     className="rounded-2xl border-2 border-ink bg-sand px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:border-plum focus:outline-none focus:ring-2 focus:ring-plum/20"
                   />
+                  <ValidationError
+                    prefix="Email"
+                    field="email"
+                    errors={state.errors}
+                    className="text-xs font-semibold text-coral"
+                  />
                 </div>
               </div>
 
@@ -228,6 +208,12 @@ export const InquiryView: React.FC<InquiryViewProps> = ({
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98XXX XXXXX"
                   className="rounded-2xl border-2 border-ink bg-sand px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:border-plum focus:outline-none focus:ring-2 focus:ring-plum/20"
+                />
+                <ValidationError
+                  prefix="Phone"
+                  field="phone"
+                  errors={state.errors}
+                  className="text-xs font-semibold text-coral"
                 />
               </div>
 
@@ -277,39 +263,39 @@ export const InquiryView: React.FC<InquiryViewProps> = ({
                 </label>
                 <textarea
                   id="inq-notes"
-                  name="notes"
+                  name="message"
                   rows={4}
                   value={draft.notes}
                   onChange={(e) => onChangeDraft({ ...draft, notes: e.target.value })}
                   placeholder="e.g., DaVinci Resolve + Blender, Bengaluru delivery, need GST invoice..."
                   className="rounded-2xl border-2 border-ink bg-sand px-4 py-3 text-sm text-ink placeholder:text-muted/70 focus:border-plum focus:outline-none focus:ring-2 focus:ring-plum/20 resize-y"
                 />
+                <ValidationError
+                  prefix="Message"
+                  field="message"
+                  errors={state.errors}
+                  className="text-xs font-semibold text-coral"
+                />
               </div>
 
-              {status === 'error' && errorMessage && (
+              {formErrors.length > 0 && (
                 <div
                   role="alert"
                   className="rounded-2xl bg-coral/10 border border-coral px-4 py-3 text-xs font-semibold text-ink flex items-start gap-2.5"
                 >
                   <AlertCircle className="w-4 h-4 text-coral shrink-0 mt-0.5" aria-hidden="true" />
-                  <span className="leading-relaxed">{errorMessage}</span>
+                  <span className="leading-relaxed">
+                    {formErrors.map((err) => err.message).join(' ')}
+                  </span>
                 </div>
-              )}
-
-              {!formspreeReady && status === 'idle' && (
-                <p className="text-xs text-muted bg-sand border border-ink/20 rounded-2xl px-4 py-2.5 leading-relaxed">
-                  To receive submissions directly in Formspree, add{' '}
-                  <code className="font-mono font-bold text-ink">VITE_FORMSPREE_ENDPOINT</code> in
-                  your environment variables. Gmail and Messages below work immediately.
-                </p>
               )}
 
               <button
                 type="submit"
-                disabled={status === 'submitting'}
+                disabled={state.submitting}
                 className="w-full py-3.5 px-6 rounded-full bg-ink text-volt border-2 border-ink text-center text-sm font-bold hover:bg-plum hover:text-white transition-colors inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {status === 'submitting' ? (
+                {state.submitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
                     <span>Sending Inquiry...</span>
