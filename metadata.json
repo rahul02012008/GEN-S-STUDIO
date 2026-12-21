@@ -1,0 +1,6 @@
+{
+  "name": "Gen S Studio",
+  "description": "Custom PC Atelier & Direct INR Quote Hub — Tactile Bento Studio",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

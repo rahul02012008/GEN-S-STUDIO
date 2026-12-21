@@ -1,0 +1,6 @@
+# Gen S Studio — Custom PC Atelier
+# Update sitemap URL below if deploying to a different production domain.
+User-agent: *
+Allow: /
+
+Sitemap: https://genscomputers.com/sitemap.xml

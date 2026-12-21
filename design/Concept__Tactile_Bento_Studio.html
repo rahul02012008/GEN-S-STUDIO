@@ -1,0 +1,161 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept: Tactile Bento Studio — Gen S Computers</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: '#F4F4F0',
+            cream: '#FFFFFF',
+            plum: '#1D4ED8',
+            coral: '#E11D48',
+            volt: '#BEF264',
+            signal: '#FDE047',
+            ink: '#09090B',
+            muted: '#3F3F46',
+            tint: '#E4E4E7',
+          },
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-sand text-ink font-sans antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Bold Bauhaus Bento Header -->
+    <header class="px-8 py-5 max-w-[1280px] w-full mx-auto flex items-center justify-between gap-6">
+      <a href="../home-concept-bento/ConceptBentoHome.html" class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-2xl bg-ink text-volt flex items-center justify-center border-2 border-ink">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+        </span>
+        <span class="font-display text-xl font-bold text-ink">Gen S Studio</span>
+      </a>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-2 bg-cream px-3 py-1.5 rounded-full border-2 border-ink">
+        <a href="../home-concept-bento/ConceptBentoHome.html" aria-current="page" class="px-4 py-1.5 rounded-full bg-plum text-white text-sm font-bold">Workflows</a>
+        <a href="../catalogue/PcBuildsAndPartsCatalogue.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Catalogue</a>
+        <a href="../build-detail/BuildDetailAndQuote.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Quote</a>
+        <a href="../blog/HardwareBlogAndGuides.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Guides</a>
+        <a href="../inquiry/InquiryAndQuoteHub.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Inquiry</a>
+      </nav>
+      <a href="sms:+919820144820?&amp;body=Hi%20Gen%20S%20Studio%2C%20I%27d%20like%20help%20picking%20a%20PC%20build." class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-signal text-ink border-2 border-ink text-sm font-bold hover:bg-volt transition-colors">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+        <span>Message Us (+91)</span>
+      </a>
+    </header>
+
+    <!-- Bento Grid Canvas -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-8 pb-12 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Tile 1: Electric Ultramarine Hero (7 cols) -->
+      <div class="lg:col-span-7 bg-plum text-white rounded-3xl p-8 border-2 border-ink flex flex-col justify-between gap-6">
+        <div class="flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-volt text-ink text-xs font-bold">Custom PC Atelier · India (₹)</span>
+          <span class="text-xs font-semibold text-volt">No Checkout · Direct Quote</span>
+        </div>
+        <div>
+          <h1 class="font-display text-4xl lg:text-5xl font-extrabold leading-tight">
+            Tell us what you create. We’ll quote the exact rig.
+          </h1>
+          <p class="text-sm text-white/90 mt-3 max-w-lg">
+            Whether you edit 6K film, train local AI models, or outfit a 20-seat CAD office, our engineers reply in Gmail or Messages within 4 hours.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=quotes@genscomputers.com&amp;su=Custom%20Workflow%20Quote%20(INR)" target="_blank" rel="noopener" class="px-6 py-3 rounded-full bg-coral text-white border-2 border-ink text-sm font-bold hover:opacity-90">
+            Start Quote in Gmail
+          </a>
+          <a href="../build-detail/BuildDetailAndQuote.html" class="px-6 py-3 rounded-full bg-cream text-ink border-2 border-ink text-sm font-bold hover:bg-volt transition-colors">
+            Explore Flagship X99 (₹3,24,000)
+          </a>
+        </div>
+      </div>
+
+      <!-- Tile 2: Flagship Photo Card with Acid Volt Accent Bar (5 cols) -->
+      <div class="lg:col-span-5 bg-cream rounded-3xl p-4 border-2 border-ink flex flex-col justify-between gap-4">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYyS2wZnKnGpxbCYKL7IAKfy9_Lp92XqKA12kM6SDJ3VBJZ5acgIdl2FxB1-tXmNSYimnuLLkljLGimJiDm7ftnwNSYR7UQfvSt4fUaQ2z21RnllE8qaCb3kFsD6wVdYg3aHMyGBaDNO8lAkAfkhWVdF9dZrIbs0qgA_mSnpOrqocaSUyiFUxxFRPVWLpiz40SDf8jDaz9Nh-GKSyB785aWGDMe_7JYq8iNrIqwx8XS1B2hOHjGv-h1hE4Dg" alt="GS-Studio X99" class="w-full h-56 object-cover rounded-2xl border border-ink" data-stitch-original-src="885a58a185aa55d0===../../images/hero_flagship_rig.jpg">
+        <div class="px-3 py-2 rounded-2xl bg-volt flex items-center justify-between border border-ink">
+          <div>
+            <div class="text-xs font-bold text-ink">FLAGSHIP WORKSTATION</div>
+            <div class="font-display text-xl font-bold text-ink">GS-Studio X99</div>
+          </div>
+          <div class="text-right">
+            <div class="font-display text-xl font-bold text-ink tabular-nums">₹3,24,000</div>
+            <div class="text-xs font-semibold text-ink">4-day build</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: 3 Color-Distinct Workflow Bento Tiles -->
+      <div class="lg:col-span-4 bg-cream rounded-3xl p-6 border-2 border-ink flex flex-col justify-between gap-4">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAntLUbg2xsz2BMS_5OZ7-2zzHjTNACkf48KnEfUiwQ7h0rtAcha3AnixQmrhqVlV-J6ynt50eSHS3Ibuk-ViAQZ3rMikwVQQVNJJgIoS8JacK6Ro9JnXbuFLg5MtAUWMz9hkfLCXVrgptDGI8O0OWZRW9lbIScjZH507nV8oSHu4mFErAIQ8znWoTOEPT_fyFkP-u0XHneXUSQXM7IszObHkZG1xsUoWP8oNcG2DFG0y6ZHK8Wn24sHnAsLqxYzw" alt="Gaming Compact" class="w-full h-40 object-cover rounded-2xl border border-ink" data-stitch-original-src="d81938b3badff5aa===../../images/build_gaming_compact.jpg">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-coral text-white text-xs font-bold">1440P COMPETITIVE</span>
+          <h2 class="font-display text-xl font-bold mt-2">GS-Apex 4080S Compact</h2>
+          <p class="text-xs text-muted mt-1">Ryzen 7 9800X3D · RTX 4080 Super · 64GB DDR5</p>
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-tint">
+          <span class="font-display font-bold text-lg text-plum tabular-nums">₹2,05,000</span>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=quotes@genscomputers.com&amp;su=Quote%3A%20GS-Apex%204080S" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-plum text-white text-xs font-bold hover:opacity-90">
+            Quote in Gmail
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bg-cream rounded-3xl p-6 border-2 border-ink flex flex-col justify-between gap-4">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNeq_bqEvVKW28ETM2vAOY8apWIGLNI5y_d4deJVQ0q9W0jYQ8EgxFffNSS8yp3LjeRjQp0bJNzL4Zy7Ubv4Gn8ZIh7h495EAOvOTlkAdFvVvasagNqBHPzKtppiXD2XwtPgW6R5OA8_zZVDjYXPuR2Xg3zpsMvs51nVklgRn7_SeZ4dQhgHzE5if78TyPRual25KsleuwZ16cm87YzQsuKJsF_V276CsY1sS39TEzFzvIvYmpg8RfErrrVAJo" alt="Creator Tower" class="w-full h-40 object-cover rounded-2xl border border-ink" data-stitch-original-src="d9978ba5df050373===../../images/build_creator_tower.jpg">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-plum text-white text-xs font-bold">3D &amp; COLOR GRADING</span>
+          <h2 class="font-display text-xl font-bold mt-2">GS-Render Studio Tower</h2>
+          <p class="text-xs text-muted mt-1">Ryzen 9 9950X · RTX 4090 24GB · 128GB ECC</p>
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-tint">
+          <span class="font-display font-bold text-lg text-plum tabular-nums">₹2,85,000</span>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=quotes@genscomputers.com&amp;su=Quote%3A%20GS-Render%20Tower" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-coral text-white text-xs font-bold hover:opacity-90">
+            Quote in Gmail
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bg-signal rounded-3xl p-6 border-2 border-ink flex flex-col justify-between gap-4">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyjQKnYeAAR7YrFbyJQEVqj-LyKqgqPpxOkFV3m414PcPCghLtkDLRpXZ5m01S5fF0ZyddzhEslSNPpIkfv1KAGvAqlKR8oidzp-HAnHW-vlS-gITuHfb0eSUKeKhh2JUtvgulHW7y7EWEPZ8Tqd-Bfgmt01QzUFU4tQNFnPKc7lBSwmJCZ0UColm6Qbt-Q5LrWW0HjanzMdGD5yYNfRB_GkOmTwpDQ1s9SyhCyaHqizpZhDhqyvLSLUyvcQmWkKB4" alt="Enterprise Fleet" class="w-full h-40 object-cover rounded-2xl border-2 border-ink" data-stitch-original-src="5e626071fd2edea8===../../images/build_enterprise_fleet.jpg">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-ink text-volt text-xs font-bold">OFFICE &amp; CAD FLEET</span>
+          <h2 class="font-display text-xl font-bold text-ink mt-2">GS-Fleet Enterprise (5+)</h2>
+          <p class="text-xs text-ink mt-1">Core Ultra 7 · 32GB DDR5 · GST Invoice Included</p>
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-ink/20">
+          <span class="font-display font-bold text-lg text-ink tabular-nums">₹1,08,000</span>
+          <a href="sms:+919820144820?&amp;body=Fleet%20Quote%20GS-Fleet" class="px-4 py-2 rounded-full bg-ink text-white text-xs font-bold hover:bg-plum transition-colors">
+            Message Team
+          </a>
+        </div>
+      </div>
+
+      <!-- Row 3: Lab Journal Carbon Bento Banner -->
+      <a href="../blog/HardwareBlogAndGuides.html" class="lg:col-span-12 bg-ink text-white rounded-3xl p-6 border-2 border-ink flex flex-col md:flex-row items-center justify-between gap-6 hover:bg-plum transition-colors">
+        <div class="flex items-center gap-5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB33UkROLO59ibGqS9GUUCpMd8C55tqbTptR2b-F8Zld_-cS0T6R7jz5aO03uURGZwOdrIW1s8vHybG2CQq0FwAfb5D6vbPvz0F5lOIe4fN-taDzJdgiNPvfDDSOsimsBG1lQKzAAJmwuJQMHV2px_2j4B2lFAjCtd9P9SspNlKoVwRKY6llJYiXl_ohOGydka25bvH-uvLfA0vdWR-aDhrQpLyY84igTJJWGR-7tYZsKZ_DrTItFw_UGDl55IF" alt="Thermal Lab" class="w-28 h-20 object-cover rounded-2xl border border-volt shrink-0" data-stitch-original-src="fa2430f40dcfcbf9===../../images/blog_thermal_airflow.jpg">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-volt text-ink text-xs font-bold">LAB JOURNAL · 6 MIN READ</span>
+            <h3 class="font-display text-xl font-bold text-white mt-1">Positive-Pressure Airflow: Dropping GPU Hotspots by 7°C in Indian Summers</h3>
+          </div>
+        </div>
+        <span class="px-5 py-2.5 rounded-full bg-coral text-white text-xs font-bold shrink-0">Read Lab Guides →</span>
+      </a>
+    </main>
+  </div>
+
+
+</body></html>

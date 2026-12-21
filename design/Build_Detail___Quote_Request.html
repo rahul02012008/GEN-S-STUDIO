@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Build Detail &amp; Quote Request — Gen S Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: '#F4F4F0',
+            cream: '#FFFFFF',
+            plum: '#1D4ED8',
+            coral: '#E11D48',
+            volt: '#BEF264',
+            signal: '#FDE047',
+            ink: '#09090B',
+            muted: '#3F3F46',
+            tint: '#E4E4E7',
+          },
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-sand text-ink font-sans antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Shared Bauhaus Bento Header -->
+    <header class="px-8 py-5 max-w-[1280px] w-full mx-auto flex items-center justify-between gap-6">
+      <a href="../home-concept-bento/ConceptBentoHome.html" class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-2xl bg-ink text-volt flex items-center justify-center border-2 border-ink">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+        </span>
+        <span class="font-display text-xl font-bold text-ink">Gen S Studio</span>
+      </a>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-2 bg-cream px-3 py-1.5 rounded-full border-2 border-ink">
+        <a href="../home-concept-bento/ConceptBentoHome.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Workflows</a>
+        <a href="../catalogue/PcBuildsAndPartsCatalogue.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Catalogue</a>
+        <a href="../build-detail/BuildDetailAndQuote.html" aria-current="page" class="px-4 py-1.5 rounded-full bg-plum text-white text-sm font-bold">Quote</a>
+        <a href="../blog/HardwareBlogAndGuides.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Guides</a>
+        <a href="../inquiry/InquiryAndQuoteHub.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Inquiry</a>
+      </nav>
+      <a href="sms:+919820144820?&amp;body=Hi%20Gen%20S%20Studio%2C%20I%27d%20like%20help%20picking%20a%20PC%20build." class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-signal text-ink border-2 border-ink text-sm font-bold hover:bg-volt transition-colors">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+        <span>Message Us (+91)</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-8 pb-12 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left 7 Cols: Flagship Visual + BOM Bento -->
+      <div class="lg:col-span-7 flex flex-col gap-6">
+        <div class="bg-cream rounded-3xl p-5 border-2 border-ink flex flex-col gap-5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYyS2wZnKnGpxbCYKL7IAKfy9_Lp92XqKA12kM6SDJ3VBJZ5acgIdl2FxB1-tXmNSYimnuLLkljLGimJiDm7ftnwNSYR7UQfvSt4fUaQ2z21RnllE8qaCb3kFsD6wVdYg3aHMyGBaDNO8lAkAfkhWVdF9dZrIbs0qgA_mSnpOrqocaSUyiFUxxFRPVWLpiz40SDf8jDaz9Nh-GKSyB785aWGDMe_7JYq8iNrIqwx8XS1B2hOHjGv-h1hE4Dg" alt="GS-Studio X99 Workstation" class="w-full h-72 object-cover rounded-2xl border border-ink" data-stitch-original-src="885a58a185aa55d0===../../images/hero_flagship_rig.jpg">
+          <div class="grid grid-cols-3 gap-4">
+            <div class="bg-volt rounded-2xl p-4 border border-ink">
+              <div class="text-xs font-bold text-ink">ACOUSTIC FLOOR</div>
+              <div class="font-display text-xl font-bold text-ink mt-1">28.4 dBA</div>
+            </div>
+            <div class="bg-signal rounded-2xl p-4 border border-ink">
+              <div class="text-xs font-bold text-ink">MAX GPU TEMP</div>
+              <div class="font-display text-xl font-bold text-ink mt-1">64°C</div>
+            </div>
+            <div class="bg-ink text-white rounded-2xl p-4 border border-ink">
+              <div class="text-xs font-bold text-volt">POWER SUPPLY</div>
+              <div class="font-display text-xl font-bold text-white mt-1">1200W Pt</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bill of Materials Bento -->
+        <div class="bg-cream rounded-3xl p-6 border-2 border-ink flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-display text-2xl font-bold">Bill of Materials (INR)</h2>
+            <span class="px-3 py-1 rounded-full bg-coral text-white text-xs font-bold">24-HR BURN-IN INCLUDED</span>
+          </div>
+          <div class="divide-y divide-tint text-sm">
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div><span class="font-bold text-coral mr-2">CPU</span> AMD Ryzen Threadripper 7960X (24-Core)</div>
+              <span class="font-bold text-plum tabular-nums">₹1,24,900</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div><span class="font-bold text-coral mr-2">GPU</span> NVIDIA GeForce RTX 4090 24GB GDDR6X</div>
+              <span class="font-bold text-plum tabular-nums">₹1,42,000</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div><span class="font-bold text-coral mr-2">RAM</span> 128GB Kingston FURY DDR5-5600 ECC</div>
+              <span class="font-bold text-plum tabular-nums">₹36,500</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div><span class="font-bold text-coral mr-2">SSD</span> 2TB Solidigm P44 Pro PCIe 4.0 NVMe</div>
+              <span class="font-bold text-plum tabular-nums">₹13,600</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div><span class="font-bold text-coral mr-2">LAB</span> Burn-In, Custom Fan Curve &amp; 3-Yr Warranty</div>
+              <span class="font-bold text-plum tabular-nums">₹7,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 5 Cols: Bento Quote Configurator -->
+      <aside class="lg:col-span-5 bg-cream rounded-3xl p-8 border-2 border-ink flex flex-col gap-6 lg:sticky lg:top-6">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-volt text-ink text-xs font-bold border border-ink uppercase">Direct Engineer Quotation</span>
+          <h1 class="font-display text-3xl font-extrabold text-ink mt-2">GS-Studio X99 Quote</h1>
+          <p class="text-sm text-muted mt-1">Customize your memory, storage, and quantity—then send directly to Gmail or Messages.</p>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="b-ram" class="text-xs font-bold text-ink">Memory Capacity</label>
+            <select id="b-ram" class="rounded-2xl border-2 border-ink bg-sand text-sm font-medium focus:border-plum focus:ring-plum">
+              <option value="0" data-label="128GB ECC (Included)">128GB DDR5-5600 ECC (Included)</option>
+              <option value="35000" data-label="256GB ECC (+₹35,000)">256GB DDR5-5600 ECC (+₹35,000)</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="b-ssd" class="text-xs font-bold text-ink">Scratch NVMe Storage</label>
+            <select id="b-ssd" class="rounded-2xl border-2 border-ink bg-sand text-sm font-medium focus:border-plum focus:ring-plum">
+              <option value="0" data-label="2TB Gen4 NVMe (Included)">2TB PCIe 4.0 NVMe (Included)</option>
+              <option value="19500" data-label="4TB Gen4 NVMe (+₹19,500)">4TB PCIe 4.0 NVMe (+₹19,500)</option>
+              <option value="39000" data-label="8TB Dual-Drive RAID0 (+₹39,000)">8TB Dual-Drive RAID0 (+₹39,000)</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="b-qty" class="text-xs font-bold text-ink">Unit Quantity</label>
+            <select id="b-qty" class="rounded-2xl border-2 border-ink bg-sand text-sm font-medium focus:border-plum focus:ring-plum">
+              <option value="1">1 Workstation</option>
+              <option value="2">2 Workstations</option>
+              <option value="5">5+ Workstations (GST Fleet)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-plum text-white rounded-2xl p-5 border-2 border-ink flex items-center justify-between">
+          <div>
+            <div class="text-xs font-bold text-volt">Estimated Total (INR)</div>
+            <div class="text-xs text-white/80">GST Invoice Ready</div>
+          </div>
+          <div id="b-total" class="font-display text-3xl font-extrabold tabular-nums">₹3,24,000</div>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <a id="b-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=quotes@genscomputers.com" target="_blank" rel="noopener" class="w-full py-3.5 rounded-full bg-coral text-white border-2 border-ink text-center text-sm font-bold hover:opacity-90">
+            Send Quote Request via Gmail
+          </a>
+          <a id="b-sms" href="sms:+919820144820" class="w-full py-3.5 rounded-full bg-signal text-ink border-2 border-ink text-center text-sm font-bold hover:bg-volt transition-colors">
+            Message Team (+91 98201 44820)
+          </a>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const base = 324000;
+      const ram = document.getElementById('b-ram');
+      const ssd = document.getElementById('b-ssd');
+      const qty = document.getElementById('b-qty');
+      const totalEl = document.getElementById('b-total');
+      const gBtn = document.getElementById('b-gmail');
+      const sBtn = document.getElementById('b-sms');
+      function update() {
+        const total = (base + Number(ram.value) + Number(ssd.value)) * Number(qty.value);
+        totalEl.textContent = `₹${total.toLocaleString('en-IN')}`;
+        const msg = `Hello Gen S Studio,\n\nQuote Request for GS-Studio X99:\n- Memory: ${ram.options[ram.selectedIndex].getAttribute('data-label')}\n- Storage: ${ssd.options[ssd.selectedIndex].getAttribute('data-label')}\n- Quantity: ${qty.value}\n- Estimated Total: ₹${total.toLocaleString('en-IN')}`;
+        gBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=quotes@genscomputers.com&su=Quote%3A%20GS-Studio%20X99%20(INR)&body=${encodeURIComponent(msg)}`;
+        sBtn.href = `sms:+919820144820?&body=${encodeURIComponent(msg)}`;
+      }
+      [ram, ssd, qty].forEach((e) => e.addEventListener('change', update));
+      update();
+    })();
+  </script>
+
+
+</body></html>

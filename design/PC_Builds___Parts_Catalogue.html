@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PC Builds &amp; Parts Catalogue — Gen S Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: '#F4F4F0',
+            cream: '#FFFFFF',
+            plum: '#1D4ED8',
+            coral: '#E11D48',
+            volt: '#BEF264',
+            signal: '#FDE047',
+            ink: '#09090B',
+            muted: '#3F3F46',
+            tint: '#E4E4E7',
+          },
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-sand text-ink font-sans antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Shared Bauhaus Bento Header -->
+    <header class="px-8 py-5 max-w-[1280px] w-full mx-auto flex items-center justify-between gap-6">
+      <a href="../home-concept-bento/ConceptBentoHome.html" class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-2xl bg-ink text-volt flex items-center justify-center border-2 border-ink">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+        </span>
+        <span class="font-display text-xl font-bold text-ink">Gen S Studio</span>
+      </a>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-2 bg-cream px-3 py-1.5 rounded-full border-2 border-ink">
+        <a href="../home-concept-bento/ConceptBentoHome.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Workflows</a>
+        <a href="../catalogue/PcBuildsAndPartsCatalogue.html" aria-current="page" class="px-4 py-1.5 rounded-full bg-plum text-white text-sm font-bold">Catalogue</a>
+        <a href="../build-detail/BuildDetailAndQuote.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Quote</a>
+        <a href="../blog/HardwareBlogAndGuides.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Guides</a>
+        <a href="../inquiry/InquiryAndQuoteHub.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Inquiry</a>
+      </nav>
+      <a href="sms:+919820144820?&amp;body=Hi%20Gen%20S%20Studio%2C%20I%27d%20like%20help%20picking%20a%20PC%20build." class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-signal text-ink border-2 border-ink text-sm font-bold hover:bg-volt transition-colors">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+        <span>Message Us (+91)</span>
+      </a>
+    </header>
+
+    <!-- Main Bento Catalogue -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-8 pb-12 pt-4 flex flex-col gap-6">
+      <div class="bg-cream rounded-3xl p-8 border-2 border-ink flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-volt text-ink text-xs font-bold uppercase border border-ink">All Prices in Indian Rupees (₹)</span>
+          <h1 class="font-display text-3xl lg:text-4xl font-extrabold text-ink mt-2">PC Builds &amp; Hardware Parts</h1>
+          <p class="text-sm text-muted mt-1 max-w-xl">Switch between turnkey studio rigs and individual parts. Every selection opens a pre-filled Gmail or Messages quote.</p>
+        </div>
+        <div role="tablist" aria-label="Catalogue mode" class="inline-flex p-1.5 rounded-full bg-sand border-2 border-ink gap-1 shrink-0">
+          <button role="tab" id="tab-builds" aria-selected="true" aria-controls="panel-builds" class="cat-tab px-5 py-2.5 rounded-full bg-plum text-white text-sm font-bold transition-colors">
+            Custom PCs (4)
+          </button>
+          <button role="tab" id="tab-parts" aria-selected="false" aria-controls="panel-parts" class="cat-tab px-5 py-2.5 rounded-full text-ink text-sm font-semibold hover:bg-volt transition-colors">
+            Individual Parts (4)
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel 1: Custom PC Builds -->
+      <section role="tabpanel" id="panel-builds" aria-labelledby="tab-builds" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <article class="bg-cream rounded-3xl p-6 border-2 border-ink flex flex-col justify-between gap-5">
+          <div class="flex flex-col gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCYyS2wZnKnGpxbCYKL7IAKfy9_Lp92XqKA12kM6SDJ3VBJZ5acgIdl2FxB1-tXmNSYimnuLLkljLGimJiDm7ftnwNSYR7UQfvSt4fUaQ2z21RnllE8qaCb3kFsD6wVdYg3aHMyGBaDNO8lAkAfkhWVdF9dZrIbs0qgA_mSnpOrqocaSUyiFUxxFRPVWLpiz40SDf8jDaz9Nh-GKSyB785aWGDMe_7JYq8iNrIqwx8XS1B2hOHjGv-h1hE4Dg" alt="GS-Studio X99" class="w-full h-52 object-cover rounded-2xl border border-ink" data-stitch-original-src="885a58a185aa55d0===../../images/hero_flagship_rig.jpg">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-volt text-ink text-xs font-bold border border-ink">FLAGSHIP AI &amp; 4K EDITING</span>
+                <h2 class="font-display text-2xl font-bold mt-2">GS-Studio X99</h2>
+              </div>
+              <span class="font-display text-2xl font-bold text-plum tabular-nums">₹3,24,000</span>
+            </div>
+            <p class="text-sm text-muted text-balance">Threadripper 7960X · RTX 4090 24GB · 128GB ECC DDR5 · 2TB Gen4 NVMe · 4-day build</p>
+          </div>
+          <div class="flex items-center gap-3 pt-3 border-t border-tint">
+            <a href="../build-detail/BuildDetailAndQuote.html" class="flex-1 py-3 rounded-full bg-plum text-white text-center text-sm font-bold hover:opacity-90">Configure &amp; Quote</a>
+            <a href="sms:+919820144820?&amp;body=Quote%20for%20GS-Studio%20X99%20(%E2%82%B93%2C24%2C000)" class="px-5 py-3 rounded-full bg-signal text-ink border border-ink text-sm font-bold hover:bg-volt transition-colors">Message</a>
+          </div>
+        </article>
+
+        <article class="bg-cream rounded-3xl p-6 border-2 border-ink flex flex-col justify-between gap-5">
+          <div class="flex flex-col gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAntLUbg2xsz2BMS_5OZ7-2zzHjTNACkf48KnEfUiwQ7h0rtAcha3AnixQmrhqVlV-J6ynt50eSHS3Ibuk-ViAQZ3rMikwVQQVNJJgIoS8JacK6Ro9JnXbuFLg5MtAUWMz9hkfLCXVrgptDGI8O0OWZRW9lbIScjZH507nV8oSHu4mFErAIQ8znWoTOEPT_fyFkP-u0XHneXUSQXM7IszObHkZG1xsUoWP8oNcG2DFG0y6ZHK8Wn24sHnAsLqxYzw" alt="GS-Apex 4080S Compact" class="w-full h-52 object-cover rounded-2xl border border-ink" data-stitch-original-src="d81938b3badff5aa===../../images/build_gaming_compact.jpg">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-coral text-white text-xs font-bold">1440P COMPETITIVE GAMING</span>
+                <h2 class="font-display text-2xl font-bold mt-2">GS-Apex 4080S Compact</h2>
+              </div>
+              <span class="font-display text-2xl font-bold text-coral tabular-nums">₹2,05,000</span>
+            </div>
+            <p class="text-sm text-muted">Ryzen 7 9800X3D · RTX 4080 Super · 64GB DDR5-6000 · 2TB NVMe · 3-day build</p>
+          </div>
+          <div class="flex items-center gap-3 pt-3 border-t border-tint">
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=quotes@genscomputers.com&amp;su=Quote%3A%20GS-Apex%204080S%20(%E2%82%B92%2C05%2C000)" target="_blank" rel="noopener" class="flex-1 py-3 rounded-full bg-coral text-white text-center text-sm font-bold hover:opacity-90">Quote via Gmail</a>
+            <a href="sms:+919820144820?&amp;body=Quote%20for%20GS-Apex%204080S%20(%E2%82%B92%2C05%2C000)" class="px-5 py-3 rounded-full bg-signal text-ink border border-ink text-sm font-bold hover:bg-volt transition-colors">Message</a>
+          </div>
+        </article>
+
+        <article class="bg-cream rounded-3xl p-6 border-2 border-ink flex flex-col justify-between gap-5">
+          <div class="flex flex-col gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCNeq_bqEvVKW28ETM2vAOY8apWIGLNI5y_d4deJVQ0q9W0jYQ8EgxFffNSS8yp3LjeRjQp0bJNzL4Zy7Ubv4Gn8ZIh7h495EAOvOTlkAdFvVvasagNqBHPzKtppiXD2XwtPgW6R5OA8_zZVDjYXPuR2Xg3zpsMvs51nVklgRn7_SeZ4dQhgHzE5if78TyPRual25KsleuwZ16cm87YzQsuKJsF_V276CsY1sS39TEzFzvIvYmpg8RfErrrVAJo" alt="GS-Render Studio Tower" class="w-full h-52 object-cover rounded-2xl border border-ink" data-stitch-original-src="d9978ba5df050373===../../images/build_creator_tower.jpg">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-plum text-white text-xs font-bold">3D &amp; COLOR GRADING</span>
+                <h2 class="font-display text-2xl font-bold mt-2">GS-Render Studio Tower</h2>
+              </div>
+              <span class="font-display text-2xl font-bold text-plum tabular-nums">₹2,85,000</span>
+            </div>
+            <p class="text-sm text-muted">Ryzen 9 9950X · RTX 4090 24GB · 128GB ECC · Acoustic-dampened chassis</p>
+          </div>
+          <div class="flex items-center gap-3 pt-3 border-t border-tint">
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=quotes@genscomputers.com&amp;su=Quote%3A%20GS-Render%20Tower%20(%E2%82%B92%2C85%2C000)" target="_blank" rel="noopener" class="flex-1 py-3 rounded-full bg-plum text-white text-center text-sm font-bold hover:opacity-90">Quote via Gmail</a>
+            <a href="sms:+919820144820?&amp;body=Quote%20for%20GS-Render%20Tower%20(%E2%82%B92%2C85%2C000)" class="px-5 py-3 rounded-full bg-signal text-ink border border-ink text-sm font-bold hover:bg-volt transition-colors">Message</a>
+          </div>
+        </article>
+
+        <article class="bg-signal rounded-3xl p-6 border-2 border-ink flex flex-col justify-between gap-5">
+          <div class="flex flex-col gap-4">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDyjQKnYeAAR7YrFbyJQEVqj-LyKqgqPpxOkFV3m414PcPCghLtkDLRpXZ5m01S5fF0ZyddzhEslSNPpIkfv1KAGvAqlKR8oidzp-HAnHW-vlS-gITuHfb0eSUKeKhh2JUtvgulHW7y7EWEPZ8Tqd-Bfgmt01QzUFU4tQNFnPKc7lBSwmJCZ0UColm6Qbt-Q5LrWW0HjanzMdGD5yYNfRB_GkOmTwpDQ1s9SyhCyaHqizpZhDhqyvLSLUyvcQmWkKB4" alt="GS-Fleet Enterprise Desktop" class="w-full h-52 object-cover rounded-2xl border-2 border-ink" data-stitch-original-src="5e626071fd2edea8===../../images/build_enterprise_fleet.jpg">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-ink text-volt text-xs font-bold">OFFICE &amp; CAD FLEET (5+ UNITS)</span>
+                <h2 class="font-display text-2xl font-bold text-ink mt-2">GS-Fleet Enterprise</h2>
+              </div>
+              <span class="font-display text-2xl font-bold text-ink tabular-nums">₹1,08,000</span>
+            </div>
+            <p class="text-sm text-ink">Core Ultra 7 265K · 32GB DDR5 · 1TB NVMe · GST Tax Invoice &amp; 3-yr warranty</p>
+          </div>
+          <div class="flex items-center gap-3 pt-3 border-t border-ink/20">
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=quotes@genscomputers.com&amp;su=Fleet%20Quote%3A%20GS-Fleet%20(%E2%82%B91%2C08%2C000)" target="_blank" rel="noopener" class="flex-1 py-3 rounded-full bg-ink text-white text-center text-sm font-bold hover:bg-plum transition-colors">Fleet Quote via Gmail</a>
+            <a href="sms:+919820144820?&amp;body=Fleet%20Quote%20GS-Fleet%20(%E2%82%B91%2C08%2C000)" class="px-5 py-3 rounded-full bg-cream text-ink border border-ink text-sm font-bold hover:bg-volt transition-colors">Message</a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Panel 2: Individual Parts -->
+      <section role="tabpanel" id="panel-parts" aria-labelledby="tab-parts" hidden class="flex flex-col gap-6">
+        <div class="bg-ink text-white rounded-3xl p-6 border-2 border-ink flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold text-volt">MULTI-ITEM INR QUOTE</div>
+            <div id="parts-summary" class="font-display text-2xl font-bold tabular-nums">2 parts selected — ₹1,24,400</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <a id="parts-gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=quotes@genscomputers.com&amp;su=Parts%20Quote%20(INR)" target="_blank" rel="noopener" class="px-6 py-3 rounded-full bg-coral text-white text-sm font-bold hover:opacity-90">
+              Send Selected to Gmail
+            </a>
+            <a id="parts-sms" href="sms:+919820144820" class="px-6 py-3 rounded-full bg-volt text-ink text-sm font-bold hover:opacity-90">
+              Message (+91)
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-cream rounded-3xl border-2 border-ink overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-tint text-xs font-bold text-ink uppercase">
+              <tr>
+                <th class="px-6 py-4 w-12"><span class="sr-only">Select</span></th>
+                <th class="px-6 py-4">Category</th>
+                <th class="px-6 py-4">Hardware Model</th>
+                <th class="px-6 py-4">Availability</th>
+                <th class="px-6 py-4 text-right">Est. Unit (₹)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-tint text-sm">
+              <tr>
+                <td class="px-6 py-4"><input type="checkbox" checked class="part-cb rounded text-plum focus:ring-plum" data-name="NVIDIA RTX 4080 Super" data-price="84500" aria-label="Select RTX 4080 Super"></td>
+                <td class="px-6 py-4 font-bold text-coral">GPU</td>
+                <td class="px-6 py-4 font-semibold">NVIDIA GeForce RTX 4080 Super 16GB</td>
+                <td class="px-6 py-4 text-muted">In Stock (2 days)</td>
+                <td class="px-6 py-4 text-right font-bold text-plum tabular-nums">₹84,500</td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4"><input type="checkbox" checked class="part-cb rounded text-plum focus:ring-plum" data-name="AMD Ryzen 7 9800X3D" data-price="39900" aria-label="Select Ryzen 7 9800X3D"></td>
+                <td class="px-6 py-4 font-bold text-coral">CPU</td>
+                <td class="px-6 py-4 font-semibold">AMD Ryzen 7 9800X3D (8-Core AM5)</td>
+                <td class="px-6 py-4 text-muted">In Stock (1 day)</td>
+                <td class="px-6 py-4 text-right font-bold text-plum tabular-nums">₹39,900</td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4"><input type="checkbox" class="part-cb rounded text-plum focus:ring-plum" data-name="ASUS ProArt X870E-Creator" data-price="38500" aria-label="Select ProArt X870E"></td>
+                <td class="px-6 py-4 font-bold text-coral">Motherboard</td>
+                <td class="px-6 py-4 font-semibold">ASUS ProArt X870E-Creator WiFi</td>
+                <td class="px-6 py-4 text-muted">3–4 days</td>
+                <td class="px-6 py-4 text-right font-bold text-plum tabular-nums">₹38,500</td>
+              </tr>
+              <tr>
+                <td class="px-6 py-4"><input type="checkbox" class="part-cb rounded text-plum focus:ring-plum" data-name="G.Skill Flare X5 64GB DDR5" data-price="16500" aria-label="Select 64GB DDR5"></td>
+                <td class="px-6 py-4 font-bold text-coral">Memory</td>
+                <td class="px-6 py-4 font-semibold">G.Skill Flare X5 64GB DDR5-6000 CL30</td>
+                <td class="px-6 py-4 text-muted">In Stock (1 day)</td>
+                <td class="px-6 py-4 text-right font-bold text-plum tabular-nums">₹16,500</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.cat-tab');
+      const panels = [document.getElementById('panel-builds'), document.getElementById('panel-parts')];
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('aria-controls');
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.className = active
+              ? 'cat-tab px-5 py-2.5 rounded-full bg-plum text-white text-sm font-bold transition-colors'
+              : 'cat-tab px-5 py-2.5 rounded-full text-ink text-sm font-semibold hover:bg-volt transition-colors';
+          });
+          panels.forEach((p) => (p.id === target ? p.removeAttribute('hidden') : p.setAttribute('hidden', '')));
+        });
+      });
+
+      const cbs = document.querySelectorAll('.part-cb');
+      const sumEl = document.getElementById('parts-summary');
+      const gLink = document.getElementById('parts-gmail');
+      const sLink = document.getElementById('parts-sms');
+      function update() {
+        let count = 0, total = 0;
+        const lines = [];
+        cbs.forEach((cb) => {
+          if (cb.checked) {
+            count++;
+            const p = Number(cb.getAttribute('data-price'));
+            total += p;
+            lines.push(`- ${cb.getAttribute('data-name')} (₹${p.toLocaleString('en-IN')})`);
+          }
+        });
+        sumEl.textContent = `${count} parts selected — ₹${total.toLocaleString('en-IN')}`;
+        const msg = `Hello Gen S Studio,\n\nPlease quote these parts in INR:\n${lines.join('\n')}\n\nTotal: ₹${total.toLocaleString('en-IN')}`;
+        gLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=quotes@genscomputers.com&su=Parts%20Quote%20(INR)&body=${encodeURIComponent(msg)}`;
+        sLink.href = `sms:+919820144820?&body=${encodeURIComponent(msg)}`;
+      }
+      cbs.forEach((cb) => cb.addEventListener('change', update));
+      update();
+    })();
+  </script>
+
+
+</body></html>

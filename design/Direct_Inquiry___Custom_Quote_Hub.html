@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direct Inquiry &amp; Custom Quote Hub — Gen S Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sand: '#F4F4F0',
+            cream: '#FFFFFF',
+            plum: '#1D4ED8',
+            coral: '#E11D48',
+            volt: '#BEF264',
+            signal: '#FDE047',
+            ink: '#09090B',
+            muted: '#3F3F46',
+            tint: '#E4E4E7',
+          },
+          fontFamily: {
+            display: ['"Outfit"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-sand text-ink font-sans antialiased">
+  <div class="min-h-screen flex flex-col">
+    <!-- Shared Bauhaus Bento Header -->
+    <header class="px-8 py-5 max-w-[1280px] w-full mx-auto flex items-center justify-between gap-6">
+      <a href="../home-concept-bento/ConceptBentoHome.html" class="flex items-center gap-3">
+        <span class="w-10 h-10 rounded-2xl bg-ink text-volt flex items-center justify-center border-2 border-ink">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">deployed_code</span>
+        </span>
+        <span class="font-display text-xl font-bold text-ink">Gen S Studio</span>
+      </a>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-2 bg-cream px-3 py-1.5 rounded-full border-2 border-ink">
+        <a href="../home-concept-bento/ConceptBentoHome.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Workflows</a>
+        <a href="../catalogue/PcBuildsAndPartsCatalogue.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Catalogue</a>
+        <a href="../build-detail/BuildDetailAndQuote.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Quote</a>
+        <a href="../blog/HardwareBlogAndGuides.html" class="px-4 py-1.5 rounded-full text-muted hover:text-ink text-sm font-semibold">Guides</a>
+        <a href="../inquiry/InquiryAndQuoteHub.html" aria-current="page" class="px-4 py-1.5 rounded-full bg-plum text-white text-sm font-bold">Inquiry</a>
+      </nav>
+      <a href="sms:+919820144820?&body=Hi%20Gen%20S%20Studio%2C%20I%27d%20like%20help%20picking%20a%20PC%20build." class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-signal text-ink border-2 border-ink text-sm font-bold hover:bg-volt transition-colors">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+        <span>Message Us (+91)</span>
+      </a>
+    </header>
+
+    <!-- Main Inquiry Bento Grid -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-8 pb-12 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <section class="lg:col-span-7 bg-cream rounded-3xl p-8 border-2 border-ink flex flex-col gap-6">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-volt text-ink border border-ink text-xs font-bold uppercase">No Payment Gateway · Human Quotation Only</span>
+          <h1 class="font-display text-3xl lg:text-4xl font-extrabold text-ink mt-2">Request a Custom INR Quote</h1>
+          <p class="text-sm text-muted mt-1">Fill in your target workload and budget in Indian Rupees. Clicking either button opens Gmail or Messages with your exact brief pre-filled.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5">
+            <label for="inq-use" class="text-xs font-bold text-ink">Primary Workload</label>
+            <select id="inq-use" class="rounded-2xl border-2 border-ink bg-sand text-sm font-medium focus:border-plum focus:ring-plum">
+              <option value="Gaming & 1440p High-Refresh">Gaming &amp; 1440p High-Refresh</option>
+              <option value="4K Video Editing & 3D Rendering">4K Video Editing &amp; 3D Rendering</option>
+              <option value="Local AI / LLM Training">Local AI / LLM Training</option>
+              <option value="Office / CAD Fleet (5+ Units)">Office / CAD Fleet (5+ Units)</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="inq-budget" class="text-xs font-bold text-ink">Target Budget (INR ₹)</label>
+            <select id="inq-budget" class="rounded-2xl border-2 border-ink bg-sand text-sm font-medium focus:border-plum focus:ring-plum">
+              <option value="₹1,00,000 – ₹1,50,000">₹1,00,000 – ₹1,50,000</option>
+              <option value="₹1,50,000 – ₹2,50,000">₹1,50,000 – ₹2,50,000</option>
+              <option value="₹2,50,000 – ₹4,00,000">₹2,50,000 – ₹4,00,000</option>
+              <option value="₹4,00,000+ (Enterprise / Multi-GPU)">₹4,00,000+ (Enterprise / Multi-GPU)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="inq-notes" class="text-xs font-bold text-ink">Software Stack, Preferred GPU/CPU, or Delivery City</label>
+          <textarea id="inq-notes" rows="4" placeholder="e.g., DaVinci Resolve + Blender, Bengaluru delivery, need GST invoice..." class="rounded-2xl border-2 border-ink bg-sand text-sm focus:border-plum focus:ring-plum"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a id="inq-gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=quotes@genscomputers.com&su=Custom%20PC%20Inquiry%20(INR)" target="_blank" rel="noopener" class="flex-1 py-3.5 px-6 rounded-full bg-plum text-white border-2 border-ink text-center text-sm font-bold hover:opacity-90 inline-flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+            <span>Open Pre-Filled Gmail Quote</span>
+          </a>
+          <a id="inq-sms" href="sms:+919820144820" class="flex-1 py-3.5 px-6 rounded-full bg-coral text-white border-2 border-ink text-center text-sm font-bold hover:opacity-90 inline-flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+            <span>Redirect to Messages (+91)</span>
+          </a>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-5 flex flex-col gap-6">
+        <div class="bg-plum text-white rounded-3xl p-8 border-2 border-ink flex flex-col gap-4">
+          <span class="self-start px-2.5 py-0.5 rounded-full bg-volt text-ink text-xs font-bold uppercase">Direct Channels</span>
+          <h2 class="font-display text-2xl font-bold">Talk directly to a Gen S build engineer</h2>
+          <div class="flex flex-col gap-3 text-sm pt-2">
+            <div class="bg-ink rounded-2xl p-4 flex items-center justify-between border border-volt">
+              <div>
+                <div class="text-xs text-volt font-bold">GMAIL QUOTATION DESK</div>
+                <div class="font-bold">quotes@genscomputers.com</div>
+              </div>
+              <span class="material-symbols-outlined text-volt" aria-hidden="true">mail</span>
+            </div>
+            <div class="bg-signal text-ink rounded-2xl p-4 flex items-center justify-between border border-ink">
+              <div>
+                <div class="text-xs font-bold">MESSAGES / WHATSAPP (INDIA)</div>
+                <div class="font-bold">+91 98201 44820</div>
+              </div>
+              <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-cream rounded-3xl p-8 border-2 border-ink flex flex-col gap-4">
+          <h3 class="font-display text-xl font-bold">How our quotation works</h3>
+          <div class="flex flex-col gap-3 text-sm text-muted">
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-volt text-ink border border-ink font-bold text-xs flex items-center justify-center shrink-0">1</span>
+              <span>Send your build or parts list via Gmail or Messages.</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-signal text-ink border border-ink font-bold text-xs flex items-center justify-center shrink-0">2</span>
+              <span>Receive a line-item INR (₹) PDF quote with GST details within 4 hours.</span>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-coral text-white border border-ink font-bold text-xs flex items-center justify-center shrink-0">3</span>
+              <span>Approve via NEFT/UPI/RTGS invoice—24-hour thermal burn-in before pan-India dispatch.</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const useEl = document.getElementById('inq-use');
+      const budEl = document.getElementById('inq-budget');
+      const notesEl = document.getElementById('inq-notes');
+      const gBtn = document.getElementById('inq-gmail');
+      const sBtn = document.getElementById('inq-sms');
+      function update() {
+        const msg = `Hello Gen S Studio,\n\nI'd like a custom PC quotation in INR:\n- Workload: ${useEl.value}\n- Target Budget: ${budEl.value}\n- Notes: ${notesEl.value || 'Please recommend optimal parts.'}`;
+        gBtn.href = `https://mail.google.com/mail/?view=cm&fs=1&to=quotes@genscomputers.com&su=${encodeURIComponent('Custom PC Inquiry: ' + useEl.value)}&body=${encodeURIComponent(msg)}`;
+        sBtn.href = `sms:+919820144820?&body=${encodeURIComponent(msg)}`;
+      }
+      [useEl, budEl, notesEl].forEach((e) => e.addEventListener('input', update));
+      update();
+    })();
+  </script>
+</body>
+</html>
