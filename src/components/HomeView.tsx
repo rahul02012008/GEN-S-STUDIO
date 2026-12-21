@@ -10,6 +10,7 @@ import {
 import { HOME_FAQS } from '../seo/seoConfig';
 import { StudioImage } from './StudioImage';
 import { FaqSection } from './FaqSection';
+import { OrbitalHeroShowcase } from './OrbitalHeroShowcase';
 
 interface HomeViewProps {
   onNavigatePath: (path: string) => void;
@@ -22,16 +23,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onSelectBuild,
   onSelectGuide,
 }) => {
-  const flagship = PC_BUILDS[0];
   const compact = PC_BUILDS[1];
   const creator = PC_BUILDS[2];
   const fleet = PC_BUILDS[3];
   const featuredGuide = LAB_GUIDES[0];
-
-  const heroGmailUrl = buildGmailUrl(
-    'Custom Workflow Quote (INR)',
-    "Hello Gen S Studio,\n\nI'd like a custom PC build recommendation and INR quotation for my workflow."
-  );
 
   const handleBuildLink = (e: React.MouseEvent<HTMLAnchorElement>, buildId: string) => {
     e.preventDefault();
@@ -50,86 +45,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   return (
     <main className="flex-1 max-w-[1280px] w-full mx-auto px-4 sm:px-8 pb-10 pt-2 flex flex-col gap-6">
+      {/* Interactive Round Hero Showcase */}
+      <OrbitalHeroShowcase onSelectBuild={onSelectBuild} />
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        {/* Tile 1: Electric Ultramarine Hero (7 cols) */}
-        <section className="lg:col-span-7 bg-plum text-white rounded-3xl p-7 sm:p-8 border-2 border-ink flex flex-col justify-between gap-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="px-3 py-1 rounded-full bg-volt text-ink text-xs font-bold">
-              Custom PC Atelier · India (₹)
-            </span>
-            <span className="text-xs font-semibold text-volt">No Checkout · Direct Quote</span>
-          </div>
-
-          <div>
-            <h1 className="font-display text-4xl sm:text-5xl font-extrabold leading-[1.1] tracking-tight">
-              Tell us what you create. We’ll quote the exact rig.
-            </h1>
-            <p className="text-sm sm:text-[15px] leading-relaxed text-white/90 mt-4 max-w-lg">
-              Whether you edit 6K film, train local AI models, or outfit a 20-seat CAD office, our
-              engineers reply in Gmail or Messages within 4 hours.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={heroGmailUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full bg-coral text-white border-2 border-ink text-sm font-bold hover:opacity-90 transition-opacity whitespace-nowrap"
-            >
-              Start Quote in Gmail
-            </a>
-            <a
-              href={`/builds/${flagship.id}`}
-              onClick={(e) => handleBuildLink(e, flagship.id)}
-              className="px-6 py-3 rounded-full bg-cream text-ink border-2 border-ink text-sm font-bold hover:bg-volt transition-colors whitespace-nowrap"
-            >
-              Explore Flagship X99 ({formatINR(flagship.basePriceInr)})
-            </a>
-          </div>
-        </section>
-
-        {/* Tile 2: Flagship Photo Card with Acid Volt Accent Bar (5 cols) — LCP Hero Image */}
-        <section
-          aria-label="Flagship workstation showcase"
-          className="lg:col-span-5 bg-cream rounded-3xl p-4 border-2 border-ink flex flex-col justify-between gap-4"
-        >
-          <a
-            href={`/builds/${flagship.id}`}
-            onClick={(e) => handleBuildLink(e, flagship.id)}
-            className="block w-full text-left group flex-1"
-            aria-label={`Configure ${flagship.name} flagship workstation`}
-          >
-            <StudioImage
-              src={flagship.image}
-              alt="Matte black GS-Studio X99 flagship workstation PC with tempered glass panel and liquid cooling on a pale stone desk"
-              loading="eager"
-              decoding="sync"
-              fetchPriority="high"
-              sizes="(max-width: 1024px) 100vw, 480px"
-              className="w-full h-56 sm:h-64 lg:h-full lg:min-h-[240px] object-cover rounded-2xl border border-ink transition-transform duration-200 group-hover:scale-[1.01]"
-            />
-          </a>
-
-          <a
-            href={`/builds/${flagship.id}`}
-            onClick={(e) => handleBuildLink(e, flagship.id)}
-            className="w-full text-left px-4 py-2.5 rounded-2xl bg-volt flex items-center justify-between gap-4 border border-ink hover:bg-signal transition-colors"
-          >
-            <div>
-              <div className="text-[11px] font-bold tracking-wide text-ink">
-                FLAGSHIP WORKSTATION
-              </div>
-              <div className="font-display text-xl font-bold text-ink">{flagship.name}</div>
-            </div>
-            <div className="text-right shrink-0">
-              <div className="font-display text-xl font-bold text-ink tabular-nums">
-                {formatINR(flagship.basePriceInr)}
-              </div>
-              <div className="text-xs font-semibold text-ink">{flagship.buildTime}</div>
-            </div>
-          </a>
-        </section>
 
         {/* Row 2: 3 Color-Distinct Workflow Bento Tiles */}
         <article className="lg:col-span-4 bg-cream rounded-3xl p-6 border-2 border-ink flex flex-col justify-between gap-4">

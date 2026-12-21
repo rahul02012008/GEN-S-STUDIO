@@ -115,6 +115,8 @@ export const IMAGES = {
   creator: '/src/assets/images/build_creator_tower_1797828406168.jpg',
   fleet: '/src/assets/images/build_enterprise_fleet_1797828405699.jpg',
   airflow: '/src/assets/images/blog_thermal_airflow_1797828407686.jpg',
+  whiteWorkstation: '/src/assets/images/hero_white_workstation_1797832265163.jpg',
+  sffCube: '/src/assets/images/hero_sff_cube_pc_1797832266040.jpg',
 };
 
 export const PC_BUILDS: PcBuild[] = [
@@ -304,8 +306,8 @@ export const PC_BUILDS: PcBuild[] = [
     summarySpecs: 'Threadripper 7970X · 2× RTX 4090 48GB · 256GB ECC',
     catalogueSpecs:
       'Threadripper 7970X (32-Core) · Dual RTX 4090 (48GB VRAM) · 256GB ECC DDR5 · 1600W Ti',
-    image: IMAGES.flagship,
-    imageAlt: 'GS-Tensor Dual 4090 multi-GPU AI workstation',
+    image: IMAGES.whiteWorkstation,
+    imageAlt: 'GS-Tensor Dual 4090 chalk-white brushed aluminum dual-GPU AI workstation',
     acousticFloor: '33.8 dBA',
     maxGpuTemp: '71°C',
     powerSupply: '1600W Ti',
@@ -344,8 +346,8 @@ export const PC_BUILDS: PcBuild[] = [
     summarySpecs: 'Core Ultra 7 · RTX 4090 24GB · 64GB DDR5',
     catalogueSpecs:
       'Core Ultra 7 265K · RTX 4090 24GB · 64GB DDR5 · 2TB NVMe · Compact lab footprint',
-    image: IMAGES.gaming,
-    imageAlt: 'GS-Inference Mini 24G compact local AI PC',
+    image: IMAGES.sffCube,
+    imageAlt: 'GS-Inference Mini 24G anodized titanium small form factor AI desktop cube',
     acousticFloor: '29.6 dBA',
     maxGpuTemp: '68°C',
     powerSupply: '1000W Gold',
